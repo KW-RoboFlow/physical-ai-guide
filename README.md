@@ -13,7 +13,7 @@ docs/
 ├── verification.md          3. 검증 기준과 장비 수칙
 ├── physical-checklist.md    4. 물리 점검 체크리스트
 ├── cases/                   5. 실패와 정정 사례
-├── appendix/                6. 부록 (기록 양식, 도구 비교, 자문, 참고문헌, 변경 이력)
+├── appendix/                6. 부록 (기록 양식, 도구 비교, 참고문헌, 변경 이력)
 └── about.md                 만든 사람들
 ```
 
