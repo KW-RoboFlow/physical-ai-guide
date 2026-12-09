@@ -21,15 +21,3 @@ docs/
 └── about.md                 만든 사람들
 ```
 
-- 새 페이지를 추가하면 `mkdocs.yml`의 `nav`에도 추가해야 메뉴에 나옵니다.
-- 내용을 고치면 `docs/appendix/changelog.md`에 한 줄 남겨 주세요.
-- `팀 확인 필요` 상자는 아직 채우지 않은 부분입니다.
-
-## 내 컴퓨터에서 미리 보기
-
-```bash
-pip install -r requirements.txt
-mkdocs serve
-```
-
-브라우저에서 http://127.0.0.1:8000 을 엽니다.
