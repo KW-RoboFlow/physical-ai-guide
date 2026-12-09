@@ -1,6 +1,6 @@
 # Physical AI 실습 AI 활용 가이드
 
-Physical AI 실습(라즈베리파이, DOFBOT 로봇팔)에서 AI에게 질문하고 답변을 검증하는 방법을 정리한 가이드입니다.//
+Physical AI 실습(라즈베리파이, DOFBOT 로봇팔)에서 AI에게 질문하고 답변을 검증하는 방법을 정리한 가이드입니다.
 광운대학교 2026-2 광운탐구모임 **RoboFlow** 팀이 만들었습니다.
 
 https://kw-roboflow.github.io/physical-ai-guide/
