@@ -1,0 +1,93 @@
+site_name: Physical AI 실습 AI 활용 가이드
+site_description: Physical AI 실습에서 AI에게 질문하고 답변을 검증하는 방법 — 광운대학교 탐구모임 RoboFlow
+site_url: https://kw-roboflow.github.io/physical-ai-guide/
+repo_url: https://github.com/KW-RoboFlow/physical-ai-guide
+repo_name: KW-RoboFlow/physical-ai-guide
+edit_uri: edit/main/docs/
+copyright: 2026 RoboFlow 광운대학교 광운탐구모임
+
+theme:
+  name: material
+  language: ko
+  font:
+    text: Noto Sans KR
+    code: JetBrains Mono
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: 다크 모드로 전환
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: 라이트 모드로 전환
+  icon:
+    logo: material/robot-industrial
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search:
+      separator: '[\s\-,:!=\[\]()"/]+'
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - 홈: index.md
+  - 1. 상황별 목차: situations.md
+  - 2. 질문 양식: question-template.md
+  - 강의 개념별 질문 예시: lecture-questions.md
+  - 3. 검증 기준과 장비 수칙: verification.md
+  - 4. 물리 점검 체크리스트: physical-checklist.md
+  - 5. 실패와 정정 사례:
+      - cases/index.md
+      - "사례 1 라벨링 도구 구현": cases/labeling-tool.md
+      - "사례 2 모방학습 개념 설명": cases/imitation-learning.md
+      - "사례 3 라즈베리파이 접속, 핀 오류": cases/raspberry-pi.md
+      - "사례 4 긴 대화의 문장 붕괴": cases/long-context.md
+      - "사례 5 상단 카메라 인식 실패": cases/csi-camera.md
+      - "사례 6 로봇팔 안전 범위와 이중 검증": cases/dofbot-safety.md
+  - 6. 부록:
+      - 실습 기록 양식: appendix/record-form.md
+      - 도구별 비교 기록: appendix/tool-comparison.md
+      - 전문가 자문 요약: appendix/expert-advice.md
+      - 참고문헌: appendix/references.md
+      - 변경 이력: appendix/changelog.md
+  - 만든 사람들: about.md

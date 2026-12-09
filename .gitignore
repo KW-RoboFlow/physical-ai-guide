@@ -1,0 +1,6 @@
+site/
+__pycache__/
+.venv/
+web/shots/
+web/.taste-skill/
+web/guide/
