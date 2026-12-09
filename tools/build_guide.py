@@ -33,7 +33,6 @@ NAV = [
     ("6. 부록", None),
     ("실습 기록 양식", "appendix/record-form.md"),
     ("도구별 비교 기록", "appendix/tool-comparison.md"),
-    ("전문가 자문 요약", "appendix/expert-advice.md"),
     ("참고문헌", "appendix/references.md"),
     ("변경 이력", "appendix/changelog.md"),
     ("만든 사람들", "about.md"),
