@@ -2,10 +2,12 @@
 
 라즈베리파이와 로봇팔 실습에서 AI에게 묻고 답을 확인하는 절차를 모은 가이드입니다.
 
-- [질문 양식](question-template.md)
-- [답변 검증 기준](verification.md)
-- [물리 점검표](physical-checklist.md)
-- [실습 사례](cases/index.md)
+<nav class="guide-shortcuts" aria-label="가이드 바로가기">
+  <a href="question-template.md">질문 양식 <span aria-hidden="true">↗</span></a>
+  <a href="verification.md">답변 검증 기준 <span aria-hidden="true">↗</span></a>
+  <a href="physical-checklist.md">물리 점검표 <span aria-hidden="true">↗</span></a>
+  <a href="cases/index.md">실습 사례 <span aria-hidden="true">↗</span></a>
+</nav>
 
 ## 탐구 배경
 
