@@ -9,7 +9,7 @@
 |------|------|
 | 코딩 에이전트 | Claude Code, Codex |
 | 대화형 모델 | Claude (Opus 5.5, high), ChatGPT (GPT-6 Sol, high), Gemini (당시 최신 모델) |
-| 로봇 위치 추정 | Qwen3 4B (FP8, 별도 서버) |
+| 물체 찾기 (로봇) | Qwen3-VL-4B-Instruct-FP8 (vLLM, 별도 GPU 서버) |
 
 ## 작업별 관찰
 
