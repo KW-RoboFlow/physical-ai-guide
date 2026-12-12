@@ -56,7 +56,7 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} Physical AI 실습 AI 활용 가이드</title>
+<title>{title} | RoboFlow 실습 가이드</title>
 <meta name="description" content="Physical AI 실습에서 AI 답변을 강의자료, 공식 문서, 실제 기기로 확인하는 방법. {title}.">
 <meta name="theme-color" content="#f6f3ee">
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
@@ -71,7 +71,7 @@ PAGE = """<!doctype html>
 <header class="top">
   <div class="top__in">
     <a class="logo" href="{root}index.html">RoboFlow</a>
-    <span class="top__title">Physical AI 실습 AI 활용 가이드</span>
+    <span class="top__title">RoboFlow 실습 가이드</span>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="side">목차</button>
   </div>
 </header>
