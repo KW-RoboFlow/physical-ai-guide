@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="records.css">
+<link rel="stylesheet" href="principles.css">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -69,12 +70,74 @@
 <section class="principles-section section-pad" id="principles" aria-labelledby="principles-title"><div class="shell">
 <h2 id="principles-title">AI 답변을 확인하는 여섯 가지 원칙</h2>
 <div class="principle-grid">
-<article class="principle"><p class="principle-text">강의자료와 대조해 빠진 적용 조건을 찾는다.</p><a href="guide/cases/imitation-learning.html">모방학습 개념 설명: 빠진 전제</a></article>
-<article class="principle"><p class="principle-text">지시문에 없는 결정은 구현 전에 AI가 먼저 묻게 한다.</p><a href="guide/cases/labeling-tool.html">라벨링 도구 구현: 요구사항이 불분명할 때</a></article>
-<article class="principle"><p class="principle-text">수정한 뒤 처음 실패한 작업을 다시 해 본다.</p><p class="principle-detail">내 환경에서 처음 실패한 작업이 해결됐는지 확인합니다.</p><a href="guide/cases/raspberry-pi.html">라즈베리파이 교체 후 접속, 핀 오류</a></article>
-<article class="principle"><p class="principle-text">낯선 표현은 강의에서 쓰는 용어로 다시 설명해 달라고 한다.</p><a href="guide/cases/long-context.html">긴 대화의 문장 붕괴</a></article>
-<article class="principle"><p class="principle-text">질문할 때 확인한 사실과 아직 확인하지 못한 가정을 나눠 쓴다.</p><a href="guide/cases/csi-camera.html">상단 카메라 인식 실패: 설정 + 거꾸로 꽂힌 케이블</a></article>
-<article class="principle"><p class="principle-text">다른 팀원이 같은 절차로 확인했는지 기록한다.</p><p class="principle-detail">다른 팀원이 같은 순서로 해 보고 결과를 남깁니다.</p><a href="guide/cases/csi-camera.html">상단 카메라 인식 실패: 설정 + 거꾸로 꽂힌 케이블</a><a href="guide/verification.html#reproduction">검증 기준: 다른 사람이 재현할 수 있는가?</a></article>
+  <article class="principle-card">
+    <h3>강의자료와 대조해 빠진 적용 조건을 찾는다.</h3>
+    <p>모방학습 설명을 읽고 강의자료에서 빠진 전제와 한계를 표시했습니다.</p>
+    <a href="guide/cases/imitation-learning.html">모방학습 개념 설명: 빠진 전제</a>
+    <div class="principle-demo" aria-label="개념 답변과 강의자료 비교 예시"><div class="demo-window demo-chat">
+      <div class="demo-window__head"><span class="demo-spark" aria-hidden="true">✦</span><strong>개념 질문</strong></div>
+      <div class="demo-chat__body"><small>모방학습 · 2주차</small><p class="demo-chat__question">모방학습은 어떤 조건에서 쓸 수 있어?</p><div class="demo-chat__answer"><span class="demo-spark" aria-hidden="true">✦</span><p data-concept-answer>읽기 쉬운 설명이었지만 강의에서 다룬 적용 전제와 기술적 한계가 빠졌습니다.</p></div></div>
+      <button type="button" class="demo-action" data-concept-toggle aria-pressed="false">강의자료와 대조하기</button>
+    </div></div>
+  </article>
+  <article class="principle-card">
+    <h3>지시문에 없는 결정은 구현 전에 AI가 먼저 묻게 한다.</h3>
+    <p>라벨링 도구를 만들 때 정하지 않은 기능은 팀원에게 먼저 물었습니다.</p>
+    <a href="guide/cases/labeling-tool.html">라벨링 도구 구현: 요구사항이 불분명할 때</a>
+    <div class="principle-demo" aria-label="구현 전 확인 질문 항목 예시"><div class="demo-window demo-decisions">
+      <div class="demo-window__head"><span class="demo-shield" aria-hidden="true">◇</span><strong>구현 전 확인할 것</strong><span class="demo-window__count" data-decision-count>0 / 3 질문</span></div>
+      <p class="demo-decisions__intro">지시문에 없다면 먼저 질문할 항목을 표시합니다.</p>
+      <button type="button" class="demo-switch-row" role="switch" aria-checked="false"><span><strong>추가할 기능</strong><small>무엇을 넣을지 정해졌나?</small></span><i aria-hidden="true"></i></button>
+      <button type="button" class="demo-switch-row" role="switch" aria-checked="false"><span><strong>화면에서 할 일</strong><small>사용자 작업 순서가 정해졌나?</small></span><i aria-hidden="true"></i></button>
+      <button type="button" class="demo-switch-row" role="switch" aria-checked="false"><span><strong>결과 저장 방식</strong><small>어떤 형식으로 남길지 정해졌나?</small></span><i aria-hidden="true"></i></button>
+    </div></div>
+  </article>
+  <article class="principle-card">
+    <h3>수정한 뒤 처음 실패한 작업을 다시 해 본다.</h3>
+    <p>보드 교체 후 고친 명령과 핀 번호를 새 기기에서 다시 확인했습니다.</p>
+    <a href="guide/cases/raspberry-pi.html">라즈베리파이 교체 후 접속, 핀 오류</a>
+    <div class="principle-demo" aria-label="처음 실패한 작업 재확인 예시"><div class="demo-window demo-retest">
+      <div class="demo-window__head"><strong>새 라즈베리파이에서 재확인</strong><span class="demo-window__count" data-retest-count>0 / 2</span></div>
+      <div class="demo-retest__bar"><i data-retest-bar></i></div>
+      <label><input type="checkbox" data-retest><span>SSH 접속 다시 시도</span></label>
+      <label><input type="checkbox" data-retest><span>GPIO 핀 동작 다시 실행</span></label>
+      <p class="demo-retest__result" data-retest-result>수정 전 실패했던 작업을 다시 실행해 봅니다.</p>
+      <button type="button" class="demo-action" data-retest-reset disabled>처음부터 다시</button>
+    </div></div>
+  </article>
+  <article class="principle-card">
+    <h3>낯선 표현은 강의에서 쓰는 용어로 다시 설명해 달라고 한다.</h3>
+    <p>긴 대화에서 뜻이 통하지 않는 문장을 발견하고 새 대화에서 다시 물었습니다.</p>
+    <a href="guide/cases/long-context.html">긴 대화의 문장 붕괴</a>
+    <div class="principle-demo" aria-label="긴 대화의 문장 비교 예시"><div class="demo-window demo-language">
+      <div class="demo-window__head"><strong>대화 기록 · 4주차</strong><span class="demo-window__count">문장 비교</span></div>
+      <div class="demo-language__line"><small>기록에서 발견</small><p>“이 결정은 이후 중요 정책이 갈리는 자리이므로, <mark>자를 명확히 설계해야 한다.</mark>”</p></div>
+      <div class="demo-language__line" data-language-correction hidden><small>원래 의도한 문장</small><p>“이 결정은 이후 중요한 설계 기준에 지속적으로 영향을 주기 때문에, 판단 조건을 명확하게 구조화하여야 한다.”</p></div>
+      <button type="button" class="demo-action" data-language-toggle aria-expanded="false">의도한 문장 보기</button>
+    </div></div>
+  </article>
+  <article class="principle-card">
+    <h3>질문할 때 확인한 사실과 아직 확인하지 못한 가정을 나눠 쓴다.</h3>
+    <p>카메라 모델 설정은 로그에서 봤지만 케이블 방향은 직접 보기 전까지 몰랐습니다.</p>
+    <a href="guide/cases/csi-camera.html">상단 카메라 인식 실패: 설정 + 거꾸로 꽂힌 케이블</a>
+    <div class="principle-demo" aria-label="카메라 질문의 사실과 가정 구분 예시"><div class="demo-window demo-facts">
+      <div class="demo-window__head"><strong>카메라 질문 메모</strong><span class="demo-window__count">6~7주차</span></div>
+      <div class="demo-facts__item"><small>확인한 사실</small><p>부팅 로그에 IMX708 설정이 보입니다.</p></div>
+      <div class="demo-facts__item demo-facts__pending"><small data-fact-label>아직 확인하지 못함</small><p data-fact-text>케이블 양끝의 접점 방향은 보지 않았습니다.</p></div>
+      <button type="button" class="demo-action" data-fact-toggle aria-pressed="false">실물 점검 결과 보기</button>
+    </div></div>
+  </article>
+  <article class="principle-card">
+    <h3>다른 팀원이 같은 절차로 확인했는지 기록한다.</h3>
+    <p>카메라를 고친 뒤 다른 팀원이 같은 순서로 다시 해 같은 결과를 얻었습니다.</p>
+    <div class="principle-card__links"><a href="guide/cases/csi-camera.html">상단 카메라 인식 실패: 설정 + 거꾸로 꽂힌 케이블</a><a href="guide/verification.html#reproduction">검증 기준: 다른 사람이 재현할 수 있는가?</a></div>
+    <div class="principle-demo" aria-label="다른 팀원의 재확인 기록 예시"><div class="demo-window demo-repeat">
+      <div class="demo-window__head"><strong>카메라 해결 기록</strong><span class="demo-window__count">팀원 재확인</span></div>
+      <div class="demo-repeat__step"><span>팀원 A</span><p>설정 수정 → 케이블 방향 확인 → 정상 인식</p></div>
+      <div class="demo-repeat__step" data-repeat-step hidden><span>팀원 B</span><p>같은 순서로 다시 적용 → 정상 인식</p></div>
+      <button type="button" class="demo-action" data-repeat-toggle aria-expanded="false">다른 팀원 결과 보기</button>
+    </div></div>
+  </article>
 </div>
 <div class="safety-links" aria-label="장비 수칙"><p>장비를 만질 때는</p><a href="guide/verification.html#shared-device">공용 장비 변경 승인</a><a href="guide/physical-checklist.html">케이블·포트 직접 점검</a><a href="guide/cases/dofbot-safety.html">로봇팔 구동 전 확인</a></div>
 </div></section>
@@ -110,4 +173,5 @@ document.addEventListener('keydown', (event) => {
 
 </script>
 <script src="records.js" defer></script>
+<script src="principles.js" defer></script>
 </body></html>
