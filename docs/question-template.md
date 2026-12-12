@@ -1,9 +1,8 @@
 # 2. 질문 양식
 
-AI는 사용자가 알려 준 기기 모델이나 사양을 **스스로 검증하지 못하고 그대로 전제로 삼습니다.**
-같은 부팅 로그를 보고도 사용자가 알려 준 카메라 기종이 달라서 AI의 결론이 갈린 적이 있습니다. ([사례 5](cases/csi-camera.md))
+카메라 사례에서는 같은 부팅 로그를 보고도 AI의 판단이 달랐습니다. 질문에 적은 카메라 기종이 서로 달랐기 때문입니다. ([카메라 사례](cases/csi-camera.md))
 
-그래서 질문할 때는 **확인한 사실**과 **추측**을 나눠서 적습니다.
+질문을 적을 때는 직접 **확인한 사실**과 아직 **확인하지 못한 것**을 나눠 주세요.
 
 <span id="hardware-template"></span>
 
@@ -101,8 +100,8 @@ AI는 사용자가 알려 준 기기 모델이나 사양을 **스스로 검증�
 
 <style>
 .template-block { margin: 16px 0 28px; }
-.template-copy { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 8px; background: var(--accent, #7b1e2e); color: #fff; font: 500 15px/1.3 var(--text, system-ui); cursor: pointer; }
-.template-copy:hover { filter: brightness(.88); }
+.template-copy { min-height: 44px; padding: 8px 16px; border: 1px solid var(--accent, #7b1e2e); border-radius: 6px; background: transparent; color: var(--accent, #7b1e2e); font: 700 15px/1.3 var(--text, system-ui); cursor: pointer; }
+.template-copy:hover { background: var(--accent-soft, #f3e7e8); }
 .template-copy:focus-visible { outline: 2px solid var(--accent, #7b1e2e); outline-offset: 3px; }
 .template-block pre { max-width: 100%; margin-top: 12px; }
 @media (max-width: 600px) {

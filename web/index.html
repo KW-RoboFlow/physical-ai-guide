@@ -20,58 +20,58 @@
 <body id="top">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="shell header-inner">
-<a class="brand" href="#top" aria-label="RoboFlow 홈">RoboFlow<span class="brand-dot">.</span></a>
+<a class="brand" href="#top" aria-label="RoboFlow 홈">RoboFlow</a>
 <nav class="desktop-nav" aria-label="주 메뉴"><a href="#situations">상황 선택</a><a href="#cases">대표 사례</a><a href="#principles">검증 원칙</a><a href="#team">팀과 탐구 방법</a></nav>
-<a class="header-guide" href="guide/index.html">가이드 전체 보기 <span aria-hidden="true">↗</span></a>
+<a class="header-guide" href="guide/index.html">가이드 읽기</a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
 </div></header>
-<nav class="mobile-nav" id="mobile-nav" aria-label="모바일 주 메뉴" hidden><a href="#situations">상황 선택</a><a href="#cases">대표 사례</a><a href="#principles">검증 원칙</a><a href="#team">팀과 탐구 방법</a><a href="guide/index.html">가이드 전체 보기 ↗</a></nav>
+<nav class="mobile-nav" id="mobile-nav" aria-label="모바일 주 메뉴" hidden><a href="#situations">상황 선택</a><a href="#cases">대표 사례</a><a href="#principles">검증 원칙</a><a href="#team">팀과 탐구 방법</a><a href="guide/index.html">가이드 읽기</a></nav>
 <main id="main">
 <section class="hero shell" id="situations" aria-labelledby="hero-title">
-<div class="hero-intro"><p class="eyebrow">KW-ROBOFLOW / PHYSICAL AI GUIDE</p>
+<div class="hero-intro"><p class="eyebrow">광운탐구모임 RoboFlow의 실습 기록</p>
 <h1 id="hero-title">Physical AI 실습에서<br>AI 답변 확인하기</h1>
 <p class="hero-lead">라즈베리파이와 로봇팔 실습에서 막힌 상황을 골라, AI에게 무엇을 묻고 어떤 근거로 답을 확인할지 찾아보세요.</p></div>
-<div class="choice-head"><h2>지금 어디에서 막혔나요?</h2><p>상황을 누르면 해당 확인 절차로 바로 이동합니다.</p></div>
+<div class="choice-head"><h2>지금 어디에서 막혔나요?</h2></div>
 <div class="situation-grid">
-<a class="situation-card" href="guide/situations.html#concept"><span class="card-index">01 / 개념</span><strong>개념이 헷갈려요</strong><span class="card-detail">강의자료의 적용 조건과 AI 설명을 대조하기</span><span class="card-arrow" aria-hidden="true">↗</span></a>
-<a class="situation-card" href="guide/situations.html#code"><span class="card-index">02 / 코드</span><strong>코드를 짜야 해요</strong><span class="card-detail">빠진 요구사항을 먼저 묻고 구현하기</span><span class="card-arrow" aria-hidden="true">↗</span></a>
-<a class="situation-card" href="guide/situations.html#board"><span class="card-index">03 / 보드</span><strong>보드에서 오류가 나요</strong><span class="card-detail">기기·OS·오류 출력부터 확인하기</span><span class="card-arrow" aria-hidden="true">↗</span></a>
-<a class="situation-card" href="guide/situations.html#hardware"><span class="card-index">04 / 하드웨어</span><strong>카메라·로봇팔이 안 돼요</strong><span class="card-detail">로그와 실물 점검을 함께 진행하기</span><span class="card-arrow" aria-hidden="true">↗</span></a>
+<a class="situation-card" href="guide/situations.html#concept"><span class="card-index">강의 개념</span><strong>개념이 헷갈려요</strong><span class="card-detail">강의자료에서 빠진 적용 조건을 찾아봅니다.</span></a>
+<a class="situation-card" href="guide/situations.html#code"><span class="card-index">코드 작성</span><strong>코드를 짜야 해요</strong><span class="card-detail">지시문에 없는 결정을 먼저 확인합니다.</span></a>
+<a class="situation-card" href="guide/situations.html#board"><span class="card-index">보드 오류</span><strong>보드에서 오류가 나요</strong><span class="card-detail">기기 모델과 오류 메시지부터 살펴봅니다.</span></a>
+<a class="situation-card" href="guide/situations.html#hardware"><span class="card-index">실물 점검</span><strong>카메라·로봇팔이 안 돼요</strong><span class="card-detail">로그와 케이블·포트를 함께 확인합니다.</span></a>
 </div></section>
 <section class="case-section section-pad" id="cases" aria-labelledby="case-title"><div class="shell">
-<div class="section-heading"><p class="eyebrow">01 / 대표 사례</p><span class="section-note">실습 사례 6건 중 한 장면</span></div>
+<div class="section-heading"><p class="eyebrow">실습에서 확인한 사례</p><span class="section-note">6~7주차 · 상단 CSI 카메라</span></div>
 <div class="case-layout"><div class="case-copy"><h2 id="case-title">설정을 고쳤는데도<br>카메라가 인식되지 않은 이유</h2>
-<p class="section-lead">AI는 부팅 로그에서 실제 센서와 다른 모델이 설정된 것을 찾았습니다. 설정을 바로잡은 뒤에도 카메라는 인식되지 않았습니다.</p>
-<ol class="case-steps"><li><span>01</span><p>부팅 로그와 실물·판매 정보를 대조해 센서 설정을 수정했습니다.</p></li><li><span>02</span><p>인식 실패가 이어져 팀원이 케이블 양끝의 접점 방향을 직접 확인했습니다.</p></li><li><span>03</span><p>케이블 방향을 바로잡자 정상 인식됐고, 다른 팀원도 같은 순서로 결과를 확인했습니다.</p></li></ol>
-<div class="action-row"><a class="button button-primary" href="guide/cases/csi-camera.html">카메라 사례 보기 <span aria-hidden="true">↗</span></a><a class="button button-outline" href="guide/cases/index.html">실습 사례 6건 보기 <span aria-hidden="true">↗</span></a></div>
-</div><figure class="case-photo"><img src="img/raspberry-pi.jpg" alt="실습에 사용한 라즈베리파이와 연결된 흰색 리본 케이블" loading="lazy"><figcaption>실습 장비의 케이블과 보드. 접점 방향은 사람이 직접 확인했습니다.</figcaption></figure></div>
+<p class="section-lead">부팅 로그에서 실제 센서와 다른 카메라 모델 설정을 찾았습니다. 하지만 설정을 고친 뒤에도 카메라는 잡히지 않았습니다.</p>
+<dl class="case-steps"><div><dt>로그</dt><dd>AI가 다른 모델로 지정된 설정을 찾아 수정했습니다.</dd></div><div><dt>케이블</dt><dd>팀원이 양끝의 접점 방향을 직접 보고 거꾸로 꽂힌 케이블을 바로잡았습니다.</dd></div><div><dt>재확인</dt><dd>카메라가 인식됐고, 다른 팀원도 같은 순서로 결과를 확인했습니다.</dd></div></dl>
+<div class="action-row"><a class="button button-primary" href="guide/cases/csi-camera.html">카메라 사례 보기</a><a class="button button-outline" href="guide/cases/index.html">실습 사례 6건 보기</a></div>
+</div><figure class="case-photo"><img src="img/raspberry-pi.jpg" alt="실습에 사용한 라즈베리파이와 연결된 흰색 리본 케이블" loading="lazy"><figcaption>실습에 사용한 Raspberry Pi 5와 카메라 케이블</figcaption></figure></div>
 </div></section>
 <section class="principles-section section-pad" id="principles" aria-labelledby="principles-title"><div class="shell">
-<div class="section-heading"><p class="eyebrow">02 / 검증 원칙</p><span class="section-note">포스터의 네 가지 + 웹 가이드에서 보강한 두 가지</span></div>
+<div class="section-heading"><p class="eyebrow">포스터와 웹 가이드</p><span class="section-note">발표한 원칙 4개에 실습 기록을 바탕으로 2개를 더했습니다.</span></div>
 <h2 id="principles-title">AI 답변을 확인하는 여섯 가지 원칙</h2>
 <div class="principle-group"><h3>포스터에서 발표한 네 가지</h3><div class="principle-grid">
-<article class="principle"><span class="principle-number">01</span><p class="principle-text">강의자료와 대조해 빠진 적용 조건을 찾는다.</p><a href="guide/cases/imitation-learning.html">모방학습 개념 설명: 빠진 전제 <span aria-hidden="true">↗</span></a></article>
-<article class="principle"><span class="principle-number">02</span><p class="principle-text">지시문에 없는 결정은 구현 전에 AI가 먼저 묻게 한다.</p><a href="guide/cases/labeling-tool.html">라벨링 도구 구현: 요구사항이 불분명할 때 <span aria-hidden="true">↗</span></a></article>
-<article class="principle"><span class="principle-number">03</span><p class="principle-text">수정한 뒤 처음 실패한 작업을 다시 해 본다.</p><p class="principle-detail">내 환경에서 처음 실패한 작업이 해결됐는지 확인합니다.</p><a href="guide/cases/raspberry-pi.html">라즈베리파이 교체 후 접속, 핀 오류 <span aria-hidden="true">↗</span></a></article>
-<article class="principle"><span class="principle-number">04</span><p class="principle-text">낯선 표현은 강의에서 쓰는 용어로 다시 설명해 달라고 한다.</p><a href="guide/cases/long-context.html">긴 대화의 문장 붕괴 <span aria-hidden="true">↗</span></a></article>
+<article class="principle"><p class="principle-text">강의자료와 대조해 빠진 적용 조건을 찾는다.</p><a href="guide/cases/imitation-learning.html">모방학습 개념 설명: 빠진 전제</a></article>
+<article class="principle"><p class="principle-text">지시문에 없는 결정은 구현 전에 AI가 먼저 묻게 한다.</p><a href="guide/cases/labeling-tool.html">라벨링 도구 구현: 요구사항이 불분명할 때</a></article>
+<article class="principle"><p class="principle-text">수정한 뒤 처음 실패한 작업을 다시 해 본다.</p><p class="principle-detail">내 환경에서 처음 실패한 작업이 해결됐는지 확인합니다.</p><a href="guide/cases/raspberry-pi.html">라즈베리파이 교체 후 접속, 핀 오류</a></article>
+<article class="principle"><p class="principle-text">낯선 표현은 강의에서 쓰는 용어로 다시 설명해 달라고 한다.</p><a href="guide/cases/long-context.html">긴 대화의 문장 붕괴</a></article>
 </div></div>
 <div class="principle-group"><h3>웹 가이드에서 보강한 두 가지</h3><div class="principle-grid">
-<article class="principle"><span class="principle-number">05</span><p class="principle-text">질문할 때 확인한 사실과 아직 확인하지 못한 가정을 나눠 쓴다.</p><a href="guide/cases/csi-camera.html">상단 카메라 인식 실패: 설정 + 거꾸로 꽂힌 케이블 <span aria-hidden="true">↗</span></a></article>
-<article class="principle"><span class="principle-number">06</span><p class="principle-text">다른 팀원이 같은 절차로 확인했는지 기록한다.</p><p class="principle-detail">다른 팀원도 같은 절차로 확인했는지 남깁니다.</p><a href="guide/cases/csi-camera.html">상단 카메라 인식 실패: 설정 + 거꾸로 꽂힌 케이블 <span aria-hidden="true">↗</span></a><a href="guide/verification.html#reproduction">검증 기준: 다른 사람이 재현할 수 있는가? <span aria-hidden="true">↗</span></a></article>
+<article class="principle"><p class="principle-text">질문할 때 확인한 사실과 아직 확인하지 못한 가정을 나눠 쓴다.</p><a href="guide/cases/csi-camera.html">상단 카메라 인식 실패: 설정 + 거꾸로 꽂힌 케이블</a></article>
+<article class="principle"><p class="principle-text">다른 팀원이 같은 절차로 확인했는지 기록한다.</p><p class="principle-detail">내 작업을 넘어서 팀원이 같은 순서로 재현해 봤는지 남깁니다.</p><a href="guide/cases/csi-camera.html">상단 카메라 인식 실패: 설정 + 거꾸로 꽂힌 케이블</a><a href="guide/verification.html#reproduction">검증 기준: 다른 사람이 재현할 수 있는가?</a></article>
 </div></div>
-<div class="safety-links" aria-label="장비 수칙"><p>실물과 공용 장비는 해당 수칙에 따라 확인하세요.</p><a href="guide/verification.html#shared-device">공용 장비 변경 승인 ↗</a><a href="guide/physical-checklist.html">케이블·포트 직접 점검 ↗</a><a href="guide/cases/dofbot-safety.html">로봇팔 구동 전 확인 ↗</a></div>
+<div class="safety-links" aria-label="장비 수칙"><p>장비를 만질 때는</p><a href="guide/verification.html#shared-device">공용 장비 변경 승인</a><a href="guide/physical-checklist.html">케이블·포트 직접 점검</a><a href="guide/cases/dofbot-safety.html">로봇팔 구동 전 확인</a></div>
 </div></section>
 <section class="team-section section-pad" id="team" aria-labelledby="team-title"><div class="shell">
-<div class="section-heading"><p class="eyebrow">03 / 팀과 탐구 방법</p></div><div class="team-layout"><div class="team-copy">
-<h2 id="team-title">팀원 4명이 8주 동안<br>확인하고 기록했습니다</h2>
-<p class="section-lead">광운대학교 광운탐구모임 RoboFlow는 Physical AI 실습에서 나온 AI 답변을 강의자료, 공식 문서, 실제 기기와 대조했습니다.</p>
-<ul class="method-list"><li><strong>질문</strong><span>막힌 상황과 확인한 사실을 구분해 AI에게 전달</span></li><li><strong>대조</strong><span>강의자료·공식 문서·로그와 실물로 답변 확인</span></li><li><strong>재현</strong><span>처음 실패한 작업과 다른 팀원의 재확인 결과 기록</span></li></ul>
-<a class="button button-outline" href="guide/about.html">팀과 탐구 방법 자세히 보기 <span aria-hidden="true">↗</span></a>
-</div><figure class="team-photo"><img src="img/lab-table.jpg" alt="노트북 두 대와 로봇 부품을 놓고 함께 실습하는 팀원들의 손" loading="lazy"><figcaption>RoboFlow의 실제 실습 장면</figcaption></figure></div>
+<div class="section-heading"><p class="eyebrow">탐구모임 RoboFlow</p></div><div class="team-layout"><div class="team-copy">
+<h2 id="team-title">네 명이 여덟 번의 실습에서<br>남긴 기록입니다</h2>
+<p class="section-lead">2026년 2학기, Raspberry Pi 5와 DOFBOT을 다루면서 AI의 답과 실제 결과가 달랐던 순간을 적었습니다. 강의자료와 공식 문서로 대조하고, 장비에서 다시 해 봤습니다.</p>
+<dl class="team-facts"><div><dt>함께한 사람</dt><dd>강민혁 · 김유진 · 박서현 · 이지연</dd></div><div><dt>실습 장비</dt><dd>Raspberry Pi 5, DOFBOT 로봇팔</dd></div></dl>
+<a class="button button-outline" href="guide/about.html">팀과 탐구 방법 보기</a>
+</div><figure class="team-photo"><img src="img/lab-table.jpg" alt="노트북 두 대와 로봇 부품을 놓고 함께 실습하는 팀원들의 손" loading="lazy"><figcaption>팀원들이 로봇팔과 보드를 놓고 작업한 자리</figcaption></figure></div>
 </div></section>
-<section class="faq-section shell" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">더 살펴보기</h2><p>질문 양식과 검증 기준에서 실습 기록을 이어갈 수 있습니다.</p><div class="faq-links"><a href="guide/question-template.html">질문 양식 ↗</a><a href="guide/verification.html">검증 기준 ↗</a><a href="guide/appendix/record-form.html">실습 기록 양식 ↗</a></div></section>
+<section class="faq-section shell" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">실습할 때 곁에 둘 문서</h2><p>질문을 정리하거나 결과를 기록할 때 바로 꺼내 쓰세요.</p><div class="faq-links"><a href="guide/question-template.html">질문 양식</a><a href="guide/verification.html">검증 기준</a><a href="guide/appendix/record-form.html">실습 기록 양식</a></div></section>
 </main>
-<footer class="site-footer" id="contact"><div class="shell footer-inner"><div><a class="brand" href="#top">RoboFlow<span class="brand-dot">.</span></a><p>광운대학교 광운탐구모임 · 2026년 2학기</p></div><div class="footer-links"><a href="guide/index.html">가이드 홈</a><a href="guide/situations.html">상황별 목차</a><a href="guide/cases/index.html">실습 사례 6건</a><a href="https://github.com/KW-RoboFlow/physical-ai-guide">GitHub</a></div></div></footer>
+<footer class="site-footer" id="contact"><div class="shell footer-inner"><div><a class="brand" href="#top">RoboFlow</a><p>광운대학교 광운탐구모임 · 2026년 2학기</p></div><div class="footer-links"><a href="guide/index.html">가이드 홈</a><a href="guide/situations.html">상황별 목차</a><a href="guide/cases/index.html">실습 사례 6건</a><a href="https://github.com/KW-RoboFlow/physical-ai-guide">GitHub</a></div></div></footer>
 <script>
 const menuButton = document.querySelector('.menu-toggle');
 const mobileNav = document.querySelector('.mobile-nav');

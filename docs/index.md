@@ -1,12 +1,12 @@
 # Physical AI 실습에서 AI 답변 확인하기
 
-라즈베리파이와 로봇팔 실습에서 AI에게 묻고 답을 확인하는 절차를 모은 가이드입니다.
+RoboFlow 팀이 라즈베리파이와 로봇팔 실습에서 막혔던 순간, AI에게 물은 내용과 직접 확인한 결과를 모았습니다.
 
 <nav class="guide-shortcuts" aria-label="가이드 바로가기">
-  <a href="question-template.md">질문 양식 <span aria-hidden="true">↗</span></a>
-  <a href="verification.md">답변 검증 기준 <span aria-hidden="true">↗</span></a>
-  <a href="physical-checklist.md">물리 점검표 <span aria-hidden="true">↗</span></a>
-  <a href="cases/index.md">실습 사례 <span aria-hidden="true">↗</span></a>
+  <a href="question-template.md">질문 양식</a>
+  <a href="verification.md">답변 검증 기준</a>
+  <a href="physical-checklist.md">물리 점검표</a>
+  <a href="cases/index.md">실습 사례 6건</a>
 </nav>
 
 ## 탐구 배경
@@ -23,39 +23,12 @@
 
 ## 지금 어떤 상황인가요?
 
-<div class="grid cards" markdown>
+<div class="situation-notes" markdown>
 
--   :material-book-open-variant: **개념이 이해되지 않을 때**
-
-    ---
-
-    강의자료를 함께 주고, AI가 빠뜨린 전제와 한계를 확인합니다.
-
-    [:octicons-arrow-right-24: 개념 학습](situations.md#concept)
-
--   :material-code-braces: **코드를 새로 짜야 할 때**
-
-    ---
-
-    지시문에 없는 결정은 AI가 먼저 묻게 합니다.
-
-    [:octicons-arrow-right-24: 코드 구현](situations.md#code)
-
--   :material-raspberry-pi: **라즈베리파이에서 오류가 날 때**
-
-    ---
-
-    기기 모델, OS 버전, 오류 메시지를 함께 주고 공식 문서와 대조합니다.
-
-    [:octicons-arrow-right-24: 보드 디버깅](situations.md#board)
-
--   :material-robot-industrial: **카메라, 로봇팔이 동작하지 않을 때**
-
-    ---
-
-    로그로 알 수 없는 부분은 사람이 직접 실물을 점검합니다.
-
-    [:octicons-arrow-right-24: 센서, 구동 문제](situations.md#hardware)
+- **개념이 이해되지 않을 때** — 강의자료를 함께 주고, 빠진 전제와 한계를 확인합니다. [개념 학습](situations.md#concept)
+- **코드를 새로 짜야 할 때** — 지시문에 없는 결정은 AI가 먼저 묻게 합니다. [코드 구현](situations.md#code)
+- **라즈베리파이에서 오류가 날 때** — 기기 모델과 OS 버전, 오류 메시지를 함께 확인합니다. [보드 디버깅](situations.md#board)
+- **카메라, 로봇팔이 동작하지 않을 때** — 로그로 알 수 없는 부분은 실물을 직접 봅니다. [센서, 구동 문제](situations.md#hardware)
 
 </div>
 
