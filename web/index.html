@@ -45,6 +45,27 @@
 <dl class="case-steps"><div><dt>로그</dt><dd>AI가 다른 모델로 지정된 설정을 찾아 수정했습니다.</dd></div><div><dt>케이블</dt><dd>팀원이 양끝의 접점 방향을 직접 보고 거꾸로 꽂힌 케이블을 바로잡았습니다.</dd></div><div><dt>재확인</dt><dd>카메라가 인식됐고, 다른 팀원도 같은 순서로 결과를 확인했습니다.</dd></div></dl>
 <div class="action-row"><a class="button button-primary" href="guide/cases/csi-camera.html">카메라 사례 보기</a><a class="button button-outline" href="guide/cases/index.html">실습 사례 6건 보기</a></div>
 </div><figure class="case-photo"><img src="img/raspberry-pi.jpg" alt="실습에 사용한 라즈베리파이와 연결된 흰색 리본 케이블" loading="lazy"><figcaption>실습에 사용한 Raspberry Pi 5와 카메라 케이블</figcaption></figure></div>
+<div class="case-browser" aria-label="실습 사례 탐색">
+  <div class="case-browser__head"><h3>실습 사례 6건 펼쳐 보기</h3><p>기록을 고르면 확인한 근거가 펼쳐집니다.</p></div>
+  <div class="case-browser__body">
+    <div class="case-browser__list" role="group" aria-label="실습 사례 6건">
+      <button type="button" data-case-target="case-labeling" aria-controls="case-labeling" aria-pressed="true"><small>1주차 · 코드</small><span>라벨링 도구 구현</span></button>
+      <button type="button" data-case-target="case-imitation" aria-controls="case-imitation" aria-pressed="false"><small>2주차 · 개념</small><span>모방학습 설명</span></button>
+      <button type="button" data-case-target="case-pi" aria-controls="case-pi" aria-pressed="false"><small>3주차 · 보드</small><span>라즈베리파이 교체</span></button>
+      <button type="button" data-case-target="case-context" aria-controls="case-context" aria-pressed="false"><small>4주차 · 대화</small><span>긴 대화의 문장</span></button>
+      <button type="button" data-case-target="case-camera" aria-controls="case-camera" aria-pressed="false"><small>6~7주차 · 센서</small><span>상단 카메라 인식 실패</span></button>
+      <button type="button" data-case-target="case-dofbot" aria-controls="case-dofbot" aria-pressed="false"><small>5~8주차 · 구동</small><span>로봇팔 안전 범위</span></button>
+    </div>
+    <div class="case-browser__preview" aria-live="polite">
+      <article id="case-labeling" class="case-browser__panel"><p class="case-browser__kicker">사례 1 · 라벨링 도구</p><h4>정하지 않은 기능을 누가 결정할까?</h4><dl><div><dt>상황</dt><dd>2D 바운딩 박스 라벨링 도구의 기능이 다 정해지기 전에 코딩 에이전트 두 개에 구현을 요청했습니다.</dd></div><div><dt>확인</dt><dd>한 도구는 기능을 스스로 정했고, 다른 도구는 먼저 물었습니다. 지시문에 없는 결정은 구현 전에 질문하게 했습니다.</dd></div></dl><a href="guide/cases/labeling-tool.html">라벨링 도구 사례 읽기</a></article>
+      <article id="case-imitation" class="case-browser__panel" hidden><p class="case-browser__kicker">사례 2 · 모방학습</p><h4>읽기 쉬운 설명에 빠진 조건</h4><dl><div><dt>상황</dt><dd>두 AI에 모방학습을 물었더니 문장의 자연스러움과 설명의 범위가 달랐습니다.</dd></div><div><dt>확인</dt><dd>강의자료와 나란히 놓고 적용 전제와 기술적 한계가 빠졌는지 표시했습니다.</dd></div></dl><a href="guide/cases/imitation-learning.html">모방학습 사례 읽기</a></article>
+      <article id="case-pi" class="case-browser__panel" hidden><p class="case-browser__kicker">사례 3 · 라즈베리파이</p><h4>보드를 바꾼 뒤 생긴 두 오류</h4><dl><div><dt>상황</dt><dd>새 라즈베리파이에서 SSH 호스트 키와 GPIO 핀 매핑 오류가 났습니다.</dd></div><div><dt>확인</dt><dd>공식 문서와 새 보드의 환경을 대조하고, 처음 실패했던 명령을 다시 실행했습니다.</dd></div></dl><a href="guide/cases/raspberry-pi.html">라즈베리파이 사례 읽기</a></article>
+      <article id="case-context" class="case-browser__panel" hidden><p class="case-browser__kicker">사례 4 · 긴 대화</p><h4>대화가 길어지며 무너진 문장</h4><dl><div><dt>상황</dt><dd>1~3주차 대화 기록에서 없는 단어와 빠진 조사·어미를 발견했습니다.</dd></div><div><dt>확인</dt><dd>작업이 바뀔 때 새 대화를 열고 필요한 조건을 다시 적는 원칙을 세웠습니다.</dd></div></dl><a href="guide/cases/long-context.html">긴 대화 사례 읽기</a></article>
+      <article id="case-camera" class="case-browser__panel" hidden><p class="case-browser__kicker">사례 5 · 상단 카메라</p><h4>로그가 찾은 설정, 사람이 찾은 케이블</h4><dl><div><dt>AI가 찾은 것</dt><dd>부팅 로그의 카메라 모델 설정이 실제 OV5647 센서와 달랐습니다.</dd></div><div><dt>사람이 확인한 것</dt><dd>설정을 고쳐도 실패해 케이블 양끝의 접점 방향을 봤습니다. 방향을 바로잡자 인식됐고 다른 팀원도 재현했습니다.</dd></div></dl><a href="guide/cases/csi-camera.html">카메라 사례 자세히 읽기</a></article>
+      <article id="case-dofbot" class="case-browser__panel" hidden><p class="case-browser__kicker">사례 6 · DOFBOT</p><h4>모델 출력을 바로 구동에 쓰지 않기</h4><dl><div><dt>상황</dt><dd>로봇팔로 물체를 집어 옮기기 전에 안전 점검 절차를 설계했습니다.</dd></div><div><dt>확인</dt><dd>사람이 정한 관절별 안전 범위를 코드에 두고, 실행 담당과 전원 차단 담당을 나눴습니다.</dd></div></dl><a href="guide/cases/dofbot-safety.html">로봇팔 안전 사례 읽기</a></article>
+    </div>
+  </div>
+</div>
 </div></section>
 <section class="principles-section section-pad" id="principles" aria-labelledby="principles-title"><div class="shell">
 <div class="section-heading"><p class="eyebrow">포스터와 웹 가이드</p><span class="section-note">발표한 원칙 4개에 실습 기록을 바탕으로 2개를 더했습니다.</span></div>
@@ -60,6 +81,24 @@
 <article class="principle"><p class="principle-text">다른 팀원이 같은 절차로 확인했는지 기록한다.</p><p class="principle-detail">내 작업을 넘어서 팀원이 같은 순서로 재현해 봤는지 남깁니다.</p><a href="guide/cases/csi-camera.html">상단 카메라 인식 실패: 설정 + 거꾸로 꽂힌 케이블</a><a href="guide/verification.html#reproduction">검증 기준: 다른 사람이 재현할 수 있는가?</a></article>
 </div></div>
 <div class="safety-links" aria-label="장비 수칙"><p>장비를 만질 때는</p><a href="guide/verification.html#shared-device">공용 장비 변경 승인</a><a href="guide/physical-checklist.html">케이블·포트 직접 점검</a><a href="guide/cases/dofbot-safety.html">로봇팔 구동 전 확인</a></div>
+<div class="field-check">
+  <div class="field-check__work">
+    <p class="eyebrow">카메라 사례의 물리 점검</p>
+    <h3>로그에 나오지 않는 것은 직접 봅니다</h3>
+    <p>당시 팀이 확인한 다섯 항목입니다. 직접 살핀 항목을 눌러 순서를 따라가 보세요.</p>
+    <div class="field-check__status"><output id="field-check-count" aria-live="polite">0 / 5 확인</output><button type="button" class="field-check__reset">다시 시작</button></div>
+    <progress id="field-check-progress" max="5" value="0" aria-label="물리 점검 진행"></progress>
+    <div class="field-check__items" role="group" aria-label="카메라 물리 점검 항목">
+      <label><input type="checkbox" data-field-check><span>케이블 규격: 15핀–22핀</span></label>
+      <label><input type="checkbox" data-field-check><span>설정한 포트와 실제 포트</span></label>
+      <label><input type="checkbox" data-field-check><span>케이블 양끝의 접점 방향</span></label>
+      <label><input type="checkbox" data-field-check><span>센서 모델의 실물 표기</span></label>
+      <label><input type="checkbox" data-field-check><span>NoIR 모듈 여부</span></label>
+    </div>
+    <a class="field-check__more" href="guide/physical-checklist.html">전체 물리 점검표 보기</a>
+  </div>
+  <figure class="field-check__photo"><img src="img/robot-arm-grasp.jpg" alt="종이 뭉치를 집어 든 초록색 DOFBOT 로봇팔" loading="lazy"><figcaption>로봇팔 구동 전에는 <a href="guide/cases/dofbot-safety.html">안전 범위도 확인</a>했습니다.</figcaption></figure>
+</div>
 </div></section>
 <section class="team-section section-pad" id="team" aria-labelledby="team-title"><div class="shell">
 <div class="section-heading"><p class="eyebrow">탐구모임 RoboFlow</p></div><div class="team-layout"><div class="team-copy">
@@ -90,5 +129,44 @@ mobileNav.querySelectorAll('a').forEach((link) => link.addEventListener('click',
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeMenu();
 });
+
+const caseBrowser = document.querySelector('.case-browser');
+const caseButtons = [...caseBrowser.querySelectorAll('[data-case-target]')];
+const casePanels = [...caseBrowser.querySelectorAll('.case-browser__panel')];
+function selectCase(button) {
+  const target = button.dataset.caseTarget;
+  caseButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+  casePanels.forEach((panel) => { panel.hidden = panel.id !== target; });
+}
+caseButtons.forEach((button, index) => {
+  button.addEventListener('click', () => selectCase(button));
+  button.addEventListener('keydown', (event) => {
+    const next = event.key === 'ArrowRight' || event.key === 'ArrowDown';
+    const previous = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+    if (!next && !previous) return;
+    event.preventDefault();
+    const other = caseButtons[(index + (next ? 1 : -1) + caseButtons.length) % caseButtons.length];
+    other.focus();
+    selectCase(other);
+  });
+});
+
+const checkboxes = [...document.querySelectorAll('[data-field-check]')];
+const checkCount = document.getElementById('field-check-count');
+const checkProgress = document.getElementById('field-check-progress');
+const checkReset = document.querySelector('.field-check__reset');
+function updateChecks() {
+  const checked = checkboxes.filter((box) => box.checked).length;
+  checkCount.textContent = `${checked} / ${checkboxes.length} 확인`;
+  checkProgress.value = checked;
+  checkReset.disabled = checked === 0;
+}
+checkboxes.forEach((box) => box.addEventListener('change', updateChecks));
+checkReset.addEventListener('click', () => {
+  checkboxes.forEach((box) => { box.checked = false; });
+  updateChecks();
+  checkboxes[0].focus();
+});
+updateChecks();
 </script>
 </body></html>
