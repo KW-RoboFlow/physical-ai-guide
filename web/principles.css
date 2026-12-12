@@ -6,6 +6,9 @@
 .principle-card>a{margin:17px 0 22px}
 .principle-card__links{display:flex;flex-wrap:wrap;gap:2px 15px;margin:17px 0 22px}
 .principle-demo{display:flex;align-items:center;justify-content:center;min-height:314px;margin-top:auto;padding:24px;background:linear-gradient(135deg,#e8dfd1,#d6c5af);border:1px solid #d1c2af;border-radius:15px;overflow:hidden}
+.principle-demo--photo{position:relative}
+.principle-demo__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;filter:saturate(.7)}
+.principle-demo--photo .demo-window{position:relative}
 .demo-window{width:min(100%,400px);background:#fffdfb;border:1px solid #ded8d2;border-radius:11px;box-shadow:0 14px 30px rgba(43,36,30,.15);overflow:hidden;font-size:14px}
 .demo-window__head{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 16px;border-bottom:1px solid #e8e2dc}
 .demo-window__head strong{font-size:15px}
