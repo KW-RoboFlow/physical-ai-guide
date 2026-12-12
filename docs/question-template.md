@@ -5,9 +5,14 @@ AI는 사용자가 알려 준 기기 모델이나 사양을 **스스로 검증�
 
 그래서 질문할 때는 **확인한 사실**과 **추측**을 나눠서 적습니다.
 
+<span id="hardware-template"></span>
+
 ## 하드웨어, 오류 질문 양식
 
 아래 양식을 복사해서 채운 뒤 AI에게 붙여 넣으세요.
+
+<div class="template-block" markdown="1">
+<button class="template-copy" type="button" aria-live="polite">양식 복사</button>
 
 ```markdown
 ## 상황
@@ -37,8 +42,12 @@ AI는 사용자가 알려 준 기기 모델이나 사양을 **스스로 검증�
 - 로그만으로 판단할 수 없는 부분은 그렇다고 말해 줘.
 - 설정을 바꾸는 명령은 실행 전에 먼저 알려 줘.
 ```
+</div>
 
 ## 개념 질문 양식
+
+<div class="template-block" markdown="1">
+<button class="template-copy" type="button" aria-live="polite">양식 복사</button>
 
 ```markdown
 ## 개념
@@ -50,8 +59,12 @@ AI는 사용자가 알려 준 기기 모델이나 사양을 **스스로 검증�
 - 이 개념이 성립하는 전제 조건과 한계를 포함해 줘.
 - 강의에서 쓰는 용어로 설명해 줘.
 ```
+</div>
 
 ## 코드 구현 질문 양식
+
+<div class="template-block" markdown="1">
+<button class="template-copy" type="button" aria-live="polite">양식 복사</button>
 
 ```markdown
 ## 만들 것
@@ -66,6 +79,7 @@ AI는 사용자가 알려 준 기기 모델이나 사양을 **스스로 검증�
 ## 요청
 - 지시문에 없는 기능을 추가해야 하면 구현 전에 물어봐 줘.
 ```
+</div>
 
 ## 상황별 질문 예시
 
@@ -84,3 +98,28 @@ AI는 사용자가 알려 준 기기 모델이나 사양을 **스스로 검증�
 !!! tip "대화가 길어졌다면"
     작업이 바뀌면 새 대화를 열고, 이 양식을 다시 붙여 넣으세요.
     긴 대화에서는 AI가 없는 단어를 만들거나 조사, 어미를 빠뜨리는 일이 있었습니다. ([사례 4](cases/long-context.md))
+
+<style>
+.template-block { margin: 16px 0 28px; }
+.template-copy { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 8px; background: var(--accent, #7b1e2e); color: #fff; font: 500 15px/1.3 var(--text, system-ui); cursor: pointer; }
+.template-copy:hover { filter: brightness(.88); }
+.template-copy:focus-visible { outline: 2px solid var(--accent, #7b1e2e); outline-offset: 3px; }
+.template-block pre { max-width: 100%; margin-top: 12px; }
+@media (max-width: 600px) {
+  .template-block pre code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+}
+</style>
+<script>
+document.querySelectorAll('.template-copy').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const code = button.closest('.template-block')?.querySelector('pre code');
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = '복사됨';
+    } catch {
+      button.textContent = '복사 실패';
+    }
+  });
+});
+</script>
