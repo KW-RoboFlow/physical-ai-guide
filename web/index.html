@@ -1,373 +1,94 @@
 <!doctype html>
-<html lang="ko" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RoboFlow: Physical AI 실습 수강생을 위한 AI 활용 가이드</title>
-<meta name="description" content="라즈베리파이와 DOFBOT 실습에서 AI 답변을 강의자료, 공식 문서, 실제 기기로 확인하는 순서와 실패 사례 6건을 정리한 무료 웹 가이드입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical AI 실습에서 AI 답변 확인하기 | RoboFlow</title>
+<meta name="description" content="라즈베리파이와 로봇팔 실습에서 막힌 상황별 절차와 실습 사례 6건으로 AI 답변을 확인하는 방법을 찾아보세요.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RoboFlow: Physical AI 실습 수강생을 위한 AI 활용 가이드">
-<meta property="og:description" content="AI 답변을 강의자료, 공식 문서, 실제 기기로 확인하는 순서와 실패 사례 6건.">
+<meta property="og:title" content="Physical AI 실습에서 AI 답변 확인하기 | RoboFlow">
+<meta property="og:description" content="상황별 절차, 카메라 대표 사례와 실습 사례 6건으로 AI 답변의 근거를 확인하세요.">
 <meta property="og:image" content="img/robot-arm-upright.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f6f3ee">
-<!-- <link rel="canonical" href="https://kw-roboflow.github.io/physical-ai-guide/"> -->
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<!-- palette: start.mjs brand (the team's poster colours: paper ground, wine accent); type: funnel.
-     type changed to Pretendard at the client's request (one Korean face, normal tracking). -->
-<style>
-:root {
-  --p-bg: #f6f3ee; --p-surface: #eae7e2; --p-ink: #1d1a17; --p-muted: #67635f;
-  --p-accent: #7b1e2e; --p-accent-ink: #f6f3ee; --p-action: #7b1e2e; --p-action-ink: #f6f3ee;
-  --p-inv-bg: #1d1a17; --p-inv-surface: #292623; --p-inv-ink: #f6f3ee; --p-inv-muted: #9b9894;
-  --p-inv-accent: #f6f3ee; --p-inv-accent-ink: #1d1a17; --p-inv-action: #f6f3ee; --p-inv-action-ink: #1d1a17;
-  --font-display: "Pretendard Variable", Pretendard, system-ui, sans-serif;
-  --font-text: "Pretendard Variable", Pretendard, system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 700;
-  --display-tracking: -0.02em;
-  --display-tracking-xl: -0.025em;
-  --ly-scale: 0.98;
-}
-</style>
-<link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/doc/fragment.css">
-<link rel="stylesheet" href="assets/ui/chat/fragment.css">
-<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
-<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
-<style>
-  /* app-frame (sections-library.md) */
-  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  .app > .app__pane--open > .ui-doc { padding: var(--s-6); }
-  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-  @media (max-width: 1023px) {
-    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-    .app > .app__pane--list { max-height: 252px; }
-    .app > .app__pane--list::after { display: none; }
-    .app .ui-win__side { display: none; }
-    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-  }
-  @media (max-width: 639px) {
-    .app.ui { grid-template-rows: minmax(0, 1fr); }
-    .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-top: 0; }
-  }
-  /* Korean breaks between words, never inside one */
-  html:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
-  /* below 1024px every section is as tall as its content: no empty band on tablets and phones */
-  @media (max-width: 1023px) {
-    main > section.section, footer.closing { height: auto !important; min-height: 0 !important; }
-    main > section.section.g2 > .wrap { grid-template-rows: auto auto !important; row-gap: var(--s-8); }
-    main > section.section.g2 > .wrap > .grid { padding-top: 0 !important; margin-top: 0 !important; }
-  }
-  footer.closing { padding-top: var(--s-8); }
-  /* sections below the hero take only their content's height: removed items leave no empty space */
-  main > section.section:not(.hero), footer.closing { height: auto !important; min-height: 0 !important; }
-  main > #cases > .wrap > .app.ui.fill { flex: 0 0 600px !important; height: 600px !important; }
-  .hero h1 { font-size: calc(var(--ly-h1) * 0.86) !important; line-height: 1.22 !important; }
-  #principles .panel { --p-h: 336px; }
-  @media (max-width: 639px) { #principles .panel { --p-h: 200px; } main > #cases > .wrap > .app.ui.fill { flex-basis: 460px !important; height: 460px !important; } }
-</style>
+<link rel="stylesheet" href="home.css">
 </head>
-<body>
-<!-- type: software (a free web guide; site-kind software)
-     deal: hero split, nav nav-cards, close close-word, footer footer-dark, rhythm surface-pairs, buttons solid,
-           mark wordmark, ground sand; palette from the team's own poster colours (start.mjs brand), type funnel
-     moments: none (removed at the client's request)
-     plan: hero 1 cases (app-frame) 1 principles (features-2x2, g2) 2 team (split, surface) 1 faq 1 closing 1 -->
-
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">본문으로 건너뛰기</a>
-    <a class="nav__logo" href="#top">RoboFlow</a>
-    <nav class="nav__links" aria-label="주 메뉴">
-      <div class="nav__item">
-        <a class="nav__link" href="guide/index.html">가이드 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <a class="menu-card span-4" href="guide/question-template.html">
-              <span class="t-card">질문 양식</span>
-              <span class="t-small muted">기기 모델, OS 버전, 오류 출력을 나눠 적는 틀</span>
-            </a>
-            <a class="menu-card span-4" href="guide/verification.html">
-              <span class="t-card">검증 기준</span>
-              <span class="t-small muted">정확, 부분 정확, 오류, 판단 보류로 판정하는 법</span>
-            </a>
-            <a class="menu-card span-4" href="guide/physical-checklist.html">
-              <span class="t-card">물리 점검 체크리스트</span>
-              <span class="t-small muted">케이블, 포트, 전원을 사람이 확인하는 기준</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#cases">사례</a></div>
-      <div class="nav__item"><a class="nav__link" href="#principles">원칙</a></div>
-      <div class="nav__item"><a class="nav__link" href="#team">팀</a></div>
-      <div class="nav__item"><a class="nav__link" href="#faq">질문</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="guide/index.html">가이드 읽기</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker">2026년 2학기, 실패 사례 6건 수록</p>
-        <h1 id="hero-h">Physical AI 실습 수강생을 위한 AI 활용 가이드</h1>
-        <p class="hero__lead">라즈베리파이와 DOFBOT 실습에서 AI 답변을 강의자료, 공식 문서, 실제 기기로 확인하는 순서를 정리했습니다. 팀원 4명이 8주 동안 남긴 기록이 근거입니다.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="guide/index.html">가이드 읽기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#cases">사례 보기</a></div>
-      </div>
-      <div class="hero__media span-6 start-7">
-        <img src="img/robot-arm-upright.jpg" alt="바닥에 세운 초록색 DOFBOT 로봇팔과 옆에 놓인 라즈베리파이 제어 보드" style="--ly-pos: 50% 45%" fetchpriority="high" data-source="client" data-subject="DOFBOT robot arm">
-        <div class="ly-float">
-          <div class="ly-float__row"><span>사례 5</span><span>6~7주차</span></div>
-          <div class="ly-float__title">카메라 인식 실패의 남은 원인: 거꾸로 꽂힌 케이블</div>
-        </div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section" id="cases" aria-labelledby="cases-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <h2 class="span-5" id="cases-h">실습에서 기록한 AI 답변 10건</h2>
-        <p class="span-6 start-7">주차별 기록마다 AI가 한 말과 그 말을 확인한 자료를 나란히 적었습니다. 밑줄 친 문장은 실물 점검에서 틀린 것으로 드러난 답입니다. <a class="link" href="guide/cases/index.html">사례 모음 보기</a></p>
-      </div>
-      <div class="ui app fill" role="img" aria-label="왼쪽에 주차별 기록 10건의 목록, 오른쪽에 사례 5의 세 AI 판단을 비교한 기록 문서" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="확인 중" data-work="검증 중" data-done="해결">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">실습 기록 <i>/</i> <b>전체</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">검색</span><span class="ui-kbd">/</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on">전체<em>10</em></span>
-                <span class="ui-win__nav">개념<em>1</em></span>
-                <span class="ui-win__nav">코드<em>1</em></span>
-                <span class="ui-win__nav">보드<em>2</em></span>
-                <span class="ui-win__nav">센서<em>4</em></span>
-                <span class="ui-win__nav">구동<em>1</em></span>
-                <span class="ui-win__label">공통</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>긴 대화</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>주차</span><span>기록</span><span>상태</span><span>판정</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">1주</span><span class="ui-win__who">라벨링 도구 구현</span><span class="ui-win__sub">요구사항을 묻지 않고 기능을 정함</span><span class="ui-win__st is-done" data-st>해결</span><span class="ui-win__age">부분</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">2주</span><span class="ui-win__who">모방학습 개념 설명</span><span class="ui-win__sub">강의의 전제와 한계가 빠짐</span><span class="ui-win__st is-done" data-st>해결</span><span class="ui-win__age">부분</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">3주</span><span class="ui-win__who">SSH 호스트 키 충돌</span><span class="ui-win__sub">기기 교체 후 IP 변경</span><span class="ui-win__st is-done" data-st>해결</span><span class="ui-win__age">정확</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">3주</span><span class="ui-win__who">GPIO 핀 매핑</span><span class="ui-win__sub">이전 기기 기준의 핀 번호</span><span class="ui-win__st is-done" data-st>해결</span><span class="ui-win__age">오류</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">4주</span><span class="ui-win__who">긴 대화의 문장</span><span class="ui-win__sub">없는 단어, 빠진 조사와 어미</span><span class="ui-win__st is-done" data-st>해결</span><span class="ui-win__age">오류</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">5주</span><span class="ui-win__who">로봇팔 안전 범위</span><span class="ui-win__sub">관절별 범위를 한 파일에 기록</span><span class="ui-win__st is-done" data-st>해결</span><span class="ui-win__age">정확</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">6주</span><span class="ui-win__who">카메라 센서 설정</span><span class="ui-win__sub">IMX708로 지정된 설정</span><span class="ui-win__st is-done" data-st>해결</span><span class="ui-win__age">정확</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">6주</span><span class="ui-win__who">설정 미반영</span><span class="ui-win__sub">수정 시각이 부팅 시각보다 늦음</span><span class="ui-win__st is-done" data-st>해결</span><span class="ui-win__age">정확</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">6주</span><span class="ui-win__who">사진 속 포트 번호</span><span class="ui-win__sub">AI가 스스로 정정, CAM/DISP 1</span><span class="ui-win__st" data-st>확인 중</span><span class="ui-win__age">정정</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">7주</span><span class="ui-win__who">케이블 방향</span><span class="ui-win__sub">사람이 양끝 사진으로 확인</span><span class="ui-win__st" data-st>확인 중</span><span class="ui-win__age">오류</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
-          <div class="ui ui-doc" data-ui="doc">
-            <article class="ui-doc__page">
-              <div class="ui-doc__label">사례 5 상단 카메라 인식 실패</div>
-              <div class="ui-doc__title">7주차 교차 비교: 같은 부팅 로그, 세 AI의 판단</div>
-              <div class="ui-doc__text">GPT, Gemini, Claude 모두 설정 파일에 <mark class="ui-doc__mark is-on">IMX708 오버레이가 지정</mark>되어 실제 카메라를 찾지 못한다고 지적했다.</div>
-              <div class="ui-doc__text">Claude는 설정 문제로 단정하고 <mark class="ui-doc__mark" data-kind="오류" data-msg="케이블이 반대로 꽂혀 있었다. 방향을 바로잡자 인식됨." data-where="케이블 양끝 사진, 육안 점검">케이블 불량으로 볼 근거가 없다</mark>고 판단했다.</div>
-              <div class="ui-doc__text">Gemini는 케이블 종류와 접점 방향을 가장 먼저 확인하라고 했다.</div>
-              <div class="ui-doc__text">판단이 갈린 원인은 로그가 아니라, 질문한 사람이 알려 준 카메라 기종이었다. 한쪽은 Camera Module 3 Wide, 다른 쪽은 Raspberry Pi 3용 카메라로 가정했다.</div>
-              <div class="ui-doc__text">실물과 판매 정보를 대조하고 다른 보드에 연결해 OV5647 센서로 확정했다.</div>
-              <div class="ui-doc__text">팀원 B가 같은 순서로 다시 적용해 같은 결과를 얻었다.</div>
-            </article>
-            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
-              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>확인됨</span></div>
-              <div class="ui-doc__msg" data-doc-msg>부팅 로그와 일치. 실제 센서는 OV5647.</div>
-              <div class="ui-doc__where" data-doc-where>부팅 로그, 판매 정보</div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section g2" id="principles" aria-labelledby="principles-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="principles-h">AI 답을 확인하는 원칙 4가지</h2>
-        </div>
-        <div class="grid">
-          <article class="card card--row card--open span-6">
-            <h3>강의자료로 빠진 전제를 찾습니다</h3>
-            <p>읽기 쉬운 답에서 강의의 적용 조건이 빠지기도 했습니다. 해당 쪽을 함께 주고 대조합니다.</p>
-            <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:56px;--ay-sm:24px" data-ui-loop>
-                <div class="ui ui-panel ui-chat" data-ui="chat">
-                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">개념 질문</div><span class="ui-spacer"></span></div>
-                  <div class="ui-chat__body">
-                    <div class="ui-chat__day">강의자료 2장 정규화</div>
-                    <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">강의자료 기준으로 Batch Normalization을 쓰면 안 되는 경우가 언제야?</span></div>
-                    <div class="ui-msg ui-msg--bot" data-chat-a>
-                      <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                      <span class="ui-msg__col">
-                        <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
-                        <span class="ui-chat__answer">배치가 작을 때입니다. <b>배치 크기가 1이면 분산이 0이라 쓸 수 없고</b>, 순차 모델에도 맞지 않습니다.</span>
-                        <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>2장 Layer Normalization</span></span>
-                      </span>
-                    </div>
-                  </div>
-                  <div class="ui-chat__input"><span class="ui-chat__ph">질문 입력</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-                </div>
-              </div></div>
-            </div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3>설정 변경은 사람이 승인합니다</h3>
-            <p>공용 장비에서 AI는 읽기 전용 명령으로만 먼저 진단합니다.</p>
-            <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:32px;--ay:56px">
-                <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                  <div class="ui-head">
-                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
-                    <div class="ui-title">AI 원격 진단 권한</div>
-                    <span class="ui-spacer"></span>
-                    <div class="ui-meta" data-tg-count>2 / 4 허용</div>
-                  </div>
-                  <ul class="ui-toggles__list">
-                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">읽기 전용 명령 실행</span><span class="ui-tg__sub">로그 확인, 파일 읽기, 상태 조회</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="읽기 전용 명령 실행"><i></i></button></li>
-                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">config.txt 날짜별 백업</span><span class="ui-tg__sub">수정 전에 항상</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="config.txt 날짜별 백업"><i></i></button></li>
-                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">설정 파일 수정</span><span class="ui-tg__sub">사람이 승인한 뒤에만</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="설정 파일 수정"><i></i></button></li>
-                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">재부팅</span><span class="ui-tg__sub">팀원에게 알린 뒤에만</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="재부팅"><i></i></button></li>
-                  </ul>
-                </div>
-              </div></div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-6">
-          <h3>케이블과 포트는 직접 봅니다</h3>
-          <p>로그로는 케이블, 모듈, 포트 중 어디가 문제인지 알 수 없었습니다.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:calc(100% - 200px);--ay-sm:calc(100% - 180px)">
-              <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head"><div class="ui-title">물리 점검</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 / 5</div></div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">케이블 규격: 15핀–22핀</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">설정한 포트와 실제 포트</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">케이블 양끝의 접점 방향</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">센서 모델의 실물 표기</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">NoIR 모듈 여부</span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row card--open span-6">
-          <h3>AI 출력을 바로 구동 명령으로 쓰지 않습니다</h3>
-          <p>언어 모델이 준 위치는 카메라 2대와 안전 범위로 다시 걸렀습니다.</p>
-          <div class="panel">
-            <img class="frame__img" src="img/robot-arm-grasp.jpg" alt="종이 뭉치를 집어 든 초록색 DOFBOT 로봇팔" loading="lazy" data-source="client" data-subject="DOFBOT pick-and-place">
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="section ground-surface" id="team" aria-labelledby="team-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 stack-4">
-          <h2 id="team-h">팀원 4명이<br>8주 동안 기록한 가이드</h2>
-          <p class="t-lead">광운대학교 정보융합학부 24학번 강민혁, 김유진, 박서현, 이지연이 Physical AI 실습을 들으며 AI 답변을 강의자료, 공식 문서, 실제 기기와 대조했습니다.</p>
-          <ul class="rows">
-            <li><span class="rows__name">팀원</span><span class="rows__value">강민혁, 김유진, 박서현, 이지연</span></li>
-            <li><span class="rows__name">활동</span><span class="rows__value">회당 4시간, 8회</span></li>
-            <li><span class="rows__name">실습 환경</span><span class="rows__value">Raspberry Pi 5, DOFBOT</span></li>
-          </ul>
-          <a class="link" href="guide/about.html">만든 과정 보기</a>
-        </div>
-        <div class="frame frame--photo frame--split span-6 start-7">
-          <img class="frame__img" src="img/lab-table.jpg" alt="노트북 두 대를 놓고 작업하는 팀원들의 손과 조립 중인 로봇 부품" style="object-position: 30% 50%" loading="lazy" data-source="client" data-subject="team at work">
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="section" id="faq" aria-labelledby="faq-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <div class="span-5 stack-4">
-          <h2 id="faq-h">자주 묻는 질문</h2>
-          <p>고칠 부분이나 더할 사례가 있으면 저장소에 남겨 주세요.</p>
-          <a class="link" href="https://github.com/KW-RoboFlow/physical-ai-guide/issues">GitHub에 의견 남기기</a>
-        </div>
-        <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>어떤 AI를 쓰라고 추천하나요?</h3><p>특정 도구를 추천하지 않습니다. 같은 도구도 질문에 준 정보와 확인 절차에 따라 결과가 달랐습니다. 작업별 차이는 도구별 비교 기록에 있습니다.</p></div>
-          <div class="faq__item"><h3>다른 보드에서도 쓸 수 있나요?</h3><p>사례는 Raspberry Pi 5와 DOFBOT에서 나왔습니다. 확인 순서는 다른 과목 과제에도 쓸 수 있지만, 명령어와 핀 번호는 기기마다 다시 확인해야 합니다.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<body id="top">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="#top" aria-label="RoboFlow 홈">RoboFlow<span class="brand-dot">.</span></a>
+<nav class="desktop-nav" aria-label="주 메뉴"><a href="#situations">상황 선택</a><a href="#cases">대표 사례</a><a href="#principles">검증 원칙</a><a href="#team">팀과 탐구 방법</a></nav>
+<a class="header-guide" href="guide/index.html">가이드 전체 보기 <span aria-hidden="true">↗</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+</div></header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="모바일 주 메뉴" hidden><a href="#situations">상황 선택</a><a href="#cases">대표 사례</a><a href="#principles">검증 원칙</a><a href="#team">팀과 탐구 방법</a><a href="guide/index.html">가이드 전체 보기 ↗</a></nav>
+<main id="main">
+<section class="hero shell" id="situations" aria-labelledby="hero-title">
+<div class="hero-intro"><p class="eyebrow">KW-ROBOFLOW / PHYSICAL AI GUIDE</p>
+<h1 id="hero-title">Physical AI 실습에서<br>AI 답변 확인하기</h1>
+<p class="hero-lead">라즈베리파이와 로봇팔 실습에서 막힌 상황을 골라, AI에게 무엇을 묻고 어떤 근거로 답을 확인할지 찾아보세요.</p></div>
+<div class="choice-head"><h2>지금 어디에서 막혔나요?</h2><p>상황을 누르면 해당 확인 절차로 바로 이동합니다.</p></div>
+<div class="situation-grid">
+<a class="situation-card" href="guide/situations.html#concept"><span class="card-index">01 / 개념</span><strong>개념이 헷갈려요</strong><span class="card-detail">강의자료의 적용 조건과 AI 설명을 대조하기</span><span class="card-arrow" aria-hidden="true">↗</span></a>
+<a class="situation-card" href="guide/situations.html#code"><span class="card-index">02 / 코드</span><strong>코드를 짜야 해요</strong><span class="card-detail">빠진 요구사항을 먼저 묻고 구현하기</span><span class="card-arrow" aria-hidden="true">↗</span></a>
+<a class="situation-card" href="guide/situations.html#board"><span class="card-index">03 / 보드</span><strong>보드에서 오류가 나요</strong><span class="card-detail">기기·OS·오류 출력부터 확인하기</span><span class="card-arrow" aria-hidden="true">↗</span></a>
+<a class="situation-card" href="guide/situations.html#hardware"><span class="card-index">04 / 하드웨어</span><strong>카메라·로봇팔이 안 돼요</strong><span class="card-detail">로그와 실물 점검을 함께 진행하기</span><span class="card-arrow" aria-hidden="true">↗</span></a>
+</div></section>
+<section class="case-section section-pad" id="cases" aria-labelledby="case-title"><div class="shell">
+<div class="section-heading"><p class="eyebrow">01 / 대표 사례</p><span class="section-note">실습 사례 6건 중 한 장면</span></div>
+<div class="case-layout"><div class="case-copy"><h2 id="case-title">설정을 고쳤는데도<br>카메라가 인식되지 않은 이유</h2>
+<p class="section-lead">AI는 부팅 로그에서 실제 센서와 다른 모델이 설정된 것을 찾았습니다. 설정을 바로잡은 뒤에도 카메라는 인식되지 않았습니다.</p>
+<ol class="case-steps"><li><span>01</span><p>부팅 로그와 실물·판매 정보를 대조해 센서 설정을 수정했습니다.</p></li><li><span>02</span><p>인식 실패가 이어져 팀원이 케이블 양끝의 접점 방향을 직접 확인했습니다.</p></li><li><span>03</span><p>케이블 방향을 바로잡자 정상 인식됐고, 다른 팀원도 같은 순서로 결과를 확인했습니다.</p></li></ol>
+<div class="action-row"><a class="button button-primary" href="guide/cases/csi-camera.html">카메라 사례 보기 <span aria-hidden="true">↗</span></a><a class="button button-outline" href="guide/cases/index.html">실습 사례 6건 보기 <span aria-hidden="true">↗</span></a></div>
+</div><figure class="case-photo"><img src="img/raspberry-pi.jpg" alt="실습에 사용한 라즈베리파이와 연결된 흰색 리본 케이블" loading="lazy"><figcaption>실습 장비의 케이블과 보드. 접점 방향은 사람이 직접 확인했습니다.</figcaption></figure></div>
+</div></section>
+<section class="principles-section section-pad" id="principles" aria-labelledby="principles-title"><div class="shell">
+<div class="section-heading"><p class="eyebrow">02 / 검증 원칙</p><span class="section-note">포스터의 네 가지 + 웹 가이드에서 보강한 두 가지</span></div>
+<h2 id="principles-title">AI 답변을 확인하는 여섯 가지 원칙</h2>
+<div class="principle-group"><h3>포스터에서 발표한 네 가지</h3><div class="principle-grid">
+<article class="principle"><span class="principle-number">01</span><p class="principle-text">강의자료와 대조해 빠진 적용 조건을 찾는다.</p><a href="guide/cases/imitation-learning.html">모방학습 개념 설명: 빠진 전제 <span aria-hidden="true">↗</span></a></article>
+<article class="principle"><span class="principle-number">02</span><p class="principle-text">지시문에 없는 결정은 구현 전에 AI가 먼저 묻게 한다.</p><a href="guide/cases/labeling-tool.html">라벨링 도구 구현: 요구사항이 불분명할 때 <span aria-hidden="true">↗</span></a></article>
+<article class="principle"><span class="principle-number">03</span><p class="principle-text">수정한 뒤 처음 실패한 작업을 다시 해 본다.</p><p class="principle-detail">내 환경에서 처음 실패한 작업이 해결됐는지 확인합니다.</p><a href="guide/cases/raspberry-pi.html">라즈베리파이 교체 후 접속, 핀 오류 <span aria-hidden="true">↗</span></a></article>
+<article class="principle"><span class="principle-number">04</span><p class="principle-text">낯선 표현은 강의에서 쓰는 용어로 다시 설명해 달라고 한다.</p><a href="guide/cases/long-context.html">긴 대화의 문장 붕괴 <span aria-hidden="true">↗</span></a></article>
+</div></div>
+<div class="principle-group"><h3>웹 가이드에서 보강한 두 가지</h3><div class="principle-grid">
+<article class="principle"><span class="principle-number">05</span><p class="principle-text">질문할 때 확인한 사실과 아직 확인하지 못한 가정을 나눠 쓴다.</p><a href="guide/cases/csi-camera.html">상단 카메라 인식 실패: 설정 + 거꾸로 꽂힌 케이블 <span aria-hidden="true">↗</span></a></article>
+<article class="principle"><span class="principle-number">06</span><p class="principle-text">다른 팀원이 같은 절차로 확인했는지 기록한다.</p><p class="principle-detail">다른 팀원도 같은 절차로 확인했는지 남깁니다.</p><a href="guide/cases/csi-camera.html">상단 카메라 인식 실패: 설정 + 거꾸로 꽂힌 케이블 <span aria-hidden="true">↗</span></a><a href="guide/verification.html#reproduction">검증 기준: 다른 사람이 재현할 수 있는가? <span aria-hidden="true">↗</span></a></article>
+</div></div>
+<div class="safety-links" aria-label="장비 수칙"><p>실물과 공용 장비는 해당 수칙에 따라 확인하세요.</p><a href="guide/verification.html#shared-device">공용 장비 변경 승인 ↗</a><a href="guide/physical-checklist.html">케이블·포트 직접 점검 ↗</a><a href="guide/cases/dofbot-safety.html">로봇팔 구동 전 확인 ↗</a></div>
+</div></section>
+<section class="team-section section-pad" id="team" aria-labelledby="team-title"><div class="shell">
+<div class="section-heading"><p class="eyebrow">03 / 팀과 탐구 방법</p></div><div class="team-layout"><div class="team-copy">
+<h2 id="team-title">팀원 4명이 8주 동안<br>확인하고 기록했습니다</h2>
+<p class="section-lead">광운대학교 광운탐구모임 RoboFlow는 Physical AI 실습에서 나온 AI 답변을 강의자료, 공식 문서, 실제 기기와 대조했습니다.</p>
+<ul class="method-list"><li><strong>질문</strong><span>막힌 상황과 확인한 사실을 구분해 AI에게 전달</span></li><li><strong>대조</strong><span>강의자료·공식 문서·로그와 실물로 답변 확인</span></li><li><strong>재현</strong><span>처음 실패한 작업과 다른 팀원의 재확인 결과 기록</span></li></ul>
+<a class="button button-outline" href="guide/about.html">팀과 탐구 방법 자세히 보기 <span aria-hidden="true">↗</span></a>
+</div><figure class="team-photo"><img src="img/lab-table.jpg" alt="노트북 두 대와 로봇 부품을 놓고 함께 실습하는 팀원들의 손" loading="lazy"><figcaption>RoboFlow의 실제 실습 장면</figcaption></figure></div>
+</div></section>
+<section class="faq-section shell" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">더 살펴보기</h2><p>질문 양식과 검증 기준에서 실습 기록을 이어갈 수 있습니다.</p><div class="faq-links"><a href="guide/question-template.html">질문 양식 ↗</a><a href="guide/verification.html">검증 기준 ↗</a><a href="guide/appendix/record-form.html">실습 기록 양식 ↗</a></div></section>
 </main>
-
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-label="사이트 정보">
-  <div class="wrap">
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top">RoboFlow</a>
-          <p class="footer__lede">광운대학교 광운탐구모임, 2026년 2학기</p>
-        </div>
-        <div class="span-2 footer__col"><h3>가이드</h3><ul><li><a href="guide/situations.html">상황별 목차</a></li><li><a href="guide/question-template.html">질문 양식</a></li><li><a href="guide/verification.html">검증 기준</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>사례</h3><ul><li><a href="guide/cases/csi-camera.html">카메라 인식 실패</a></li><li><a href="guide/cases/raspberry-pi.html">핀 매핑 오류</a></li><li><a href="guide/cases/index.html">사례 모음</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>부록</h3><ul><li><a href="guide/appendix/record-form.html">기록 양식</a></li><li><a href="guide/appendix/tool-comparison.html">도구별 비교</a></li><li><a href="guide/appendix/references.html">참고문헌</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>팀</h3><ul><li><a href="guide/about.html">만든 팀</a></li><li><a href="https://github.com/KW-RoboFlow/physical-ai-guide">GitHub</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 RoboFlow</span>
-        <div class="socials"></div>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-</body>
-</html>
+<footer class="site-footer" id="contact"><div class="shell footer-inner"><div><a class="brand" href="#top">RoboFlow<span class="brand-dot">.</span></a><p>광운대학교 광운탐구모임 · 2026년 2학기</p></div><div class="footer-links"><a href="guide/index.html">가이드 홈</a><a href="guide/situations.html">상황별 목차</a><a href="guide/cases/index.html">실습 사례 6건</a><a href="https://github.com/KW-RoboFlow/physical-ai-guide">GitHub</a></div></div></footer>
+<script>
+const menuButton = document.querySelector('.menu-toggle');
+const mobileNav = document.querySelector('.mobile-nav');
+function closeMenu() {
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', '메뉴 열기');
+  mobileNav.hidden = true;
+}
+menuButton.addEventListener('click', () => {
+  const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+  menuButton.setAttribute('aria-expanded', String(!isOpen));
+  menuButton.setAttribute('aria-label', isOpen ? '메뉴 열기' : '메뉴 닫기');
+  mobileNav.hidden = isOpen;
+});
+mobileNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeMenu();
+});
+</script>
+</body></html>
